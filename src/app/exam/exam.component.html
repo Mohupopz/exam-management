@@ -1,0 +1,88 @@
+
+<div class="container">
+
+  <h2>Exam Management</h2>
+
+  <div>
+    <label>Student</label>
+    <input type="text"
+           [(ngModel)]="studentSearchText"
+           (input)="searchStudents()"
+           placeholder="Enter Student Name" />
+
+    <ul *ngIf="students.length > 0" class="list-box">
+      <li *ngFor="let s of students" (click)="selectStudent(s)">
+        {{ s.studentName }}
+      </li>
+    </ul>
+  </div>
+
+  <div>
+    <label>Exam Year</label>
+    <input type="number" [(ngModel)]="examYear" />
+  </div>
+
+  <hr />
+
+  <h3>Add Subject</h3>
+
+  <div>
+    <label>Subject</label>
+    <select [(ngModel)]="selectedSubject">
+      <option [ngValue]="null">Select Subject</option>
+      <option *ngFor="let s of subjects" [ngValue]="s">
+        {{ s.subjectName }}
+      </option>
+    </select>
+  </div>
+
+  <div>
+    <label>Marks</label>
+    <input type="number" [(ngModel)]="marks" />
+  </div>
+
+  <div class="center">
+    <button (click)="addSubject()">+ Add Subject</button>
+  </div>
+
+  <hr />
+
+  <h3>Subjects Added</h3>
+
+  <table class="subject-table" *ngIf="examDetails.length > 0">
+    <tr>
+      <th>#</th>
+      <th>Subject</th>
+      <th>Marks</th>
+      <th>Action</th>
+    </tr>
+
+    <tr *ngFor="let d of examDetails; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ d.subjectName }}</td>
+      <td>{{ d.marks }}</td>
+      <td>
+        <button style="background:#f98985;" (click)="removeSubject(i)">
+          Remove
+        </button>
+      </td>
+    </tr>
+  </table>
+
+  <div class="center" style="margin-top:20px;">
+    <strong>Total Marks:</strong> {{ totalMarks }}
+  </div>
+
+  <div class="center" *ngIf="result">
+    <strong>Result:</strong>
+    <span [ngClass]="result === 'PASS' ? 'result-pass' : 'result-fail'">
+      {{ result }}
+    </span>
+  </div>
+
+  <div class="center" style="margin-top:20px;">
+    <button (click)="saveExam()">Save Exam</button>
+  </div>
+
+</div>
+

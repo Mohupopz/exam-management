@@ -1,0 +1,88 @@
+.container {
+  width: 60%;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+h2, h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  background: #4285F4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #2f6ad9;
+}
+
+.center {
+  text-align: center;
+}
+
+.subject-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.subject-table th,
+.subject-table td {
+  border: 1px solid #aaa;
+  padding: 12px;
+  text-align: center;
+}
+
+.subject-table th {
+  background: #4285F4;
+  color: white;
+}
+
+.result-pass {
+  color: rgb(111, 249, 111);
+  font-weight: bold;
+}
+
+.result-fail {
+  color: rgb(247, 67, 67);
+  font-weight: bold;
+}
+
+.list-box {
+  border: 1px solid #aaa;
+  padding: 0;
+  margin-top: -10px;
+}
+
+.list-box li {
+  list-style: none;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.list-box li:hover {
+  background: #f0f0f0;
+}
